@@ -1,16 +1,14 @@
-# This is a sample Python script.
+from langchain_community.document_loaders import DirectoryLoader, UnstructuredFileLoader
 
-# Press Ctrl+F5 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+loader = DirectoryLoader(
+    path="./papers",
+    glob="**/*.pdf", # đọc định dạng file PDF
+    loader_cls=UnstructuredFileLoader, # giúp tạo dữ liệu từ nhiều loại file khác nhau (pdf, docx, txt, html, md, ...) => chuyển thành định dạng có cấu trúc hơn để tiến hành xử lý tiếp
+    show_progress=True, # thấy được tiến trình file đã xử lý đến đâu?
+    use_multithreading=True, # bật đa luồng tăng tốc độ xử lý
+)
 
+docs = loader.load() # đọc dữ liệu vào bộ nhớ cuả máy
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press F9 to toggle the breakpoint.
-
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+print(docs)
+print(len(docs))
