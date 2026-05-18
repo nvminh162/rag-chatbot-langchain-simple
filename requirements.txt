@@ -1,7 +1,8 @@
 langchain-text-splitters
 langchain-community
-langchain-openai
+langchain_google_genai
 langchain-core
 faiss-cpu
 unstructured[all-docs]
 pypdf
+python-dotenv
