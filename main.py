@@ -33,7 +33,7 @@ def rag_chatbot():
         "",
     ]
 
-    # Cách truyền thống chunking độ chính xác chưa cao
+    # Cách truyền thống chunking độ chính xác chưa cao (Fixed-Size Chunking)
     text_splitter = RecursiveCharacterTextSplitter(
         chunk_size=1200,
         chunk_overlap=200,
