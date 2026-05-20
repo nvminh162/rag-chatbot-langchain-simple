@@ -2,6 +2,7 @@ langchain-text-splitters
 langchain-community
 langchain_google_genai
 langchain-core
+langchain-experimental
 faiss-cpu
 unstructured[all-docs]
 pypdf

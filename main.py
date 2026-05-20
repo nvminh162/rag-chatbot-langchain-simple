@@ -1,14 +1,13 @@
 from langchain_community.document_loaders import DirectoryLoader, UnstructuredFileLoader
-from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
 from langchain_community.vectorstores.utils import DistanceStrategy
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_google_genai import GoogleGenerativeAIEmbeddings, ChatGoogleGenerativeAI
-
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough
-
+from langchain_experimental.text_splitter import SemanticChunker
 from dotenv import load_dotenv
+import time
 
 def rag_chatbot():
     load_dotenv()
@@ -23,18 +22,8 @@ def rag_chatbot():
 
     docs = loader.load()
 
-    MARKDOWN_SEPARATOR = [
-        "\n#{1,6} ",
-        "```\n",
-        "\n\\*\\*\\*+\n",
-        "\n---+\n",
-        "\n___+\n",
-        "\n\n",
-        "\n",
-        " ",
-        "",
-    ]
-
+    # Cách truyền thống chunking độ chính xác chưa cao
+    '''
     text_splitter = RecursiveCharacterTextSplitter(
         chunk_size=1200,
         chunk_overlap=200,
@@ -42,7 +31,14 @@ def rag_chatbot():
         strip_whitespace=True,
         separators=MARKDOWN_SEPARATOR,
     )
+    '''
+    # Cách này tốt hơn chunking với Semantic Chunker
+    text_splitter = SemanticChunker(
+        embeddings=GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001"),
+        breakpoint_threshold_amount=0.85
+    )
 
+    # May be ~ Rate limiting: > 100 req/s with free tier
     splits = text_splitter.split_documents(docs)
 
     embeddings = GoogleGenerativeAIEmbeddings(
